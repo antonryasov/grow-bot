@@ -1,0 +1,17 @@
+# Render Blueprint: бесплатный Web Service для Telegram-бота роста.
+# Режим выбирается автоматически: на Render включается webhook,
+# локально — long polling.
+services:
+  - type: web
+    name: insta-grow-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ALLOWED_TELEGRAM_ID
+        sync: false
+      - key: DATA_DIR
+        value: data

@@ -1,0 +1,23 @@
+# Системный сервис для Linux / Raspberry Pi (systemd).
+# Установка:
+#   sudo cp deploy/insta-grow-bot.service /etc/systemd/system/
+#   (отредактируйте пути User= и WorkingDirectory= под свой пользователь/папку)
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now insta-grow-bot
+# Логи: journalctl -u insta-grow-bot -f
+
+[Unit]
+Description=Instagram Grow Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/insta-grow-bot
+ExecStart=/usr/bin/python3 bot.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
